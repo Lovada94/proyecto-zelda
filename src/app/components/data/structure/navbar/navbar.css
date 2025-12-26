@@ -1,0 +1,59 @@
+.zelda-navbar {
+  width: 100%;
+  padding: 12px 30px;
+  background: linear-gradient(to right, #0b1d35, #12385b);
+  border-bottom: 3px solid #cfa74a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Georgia', serif;
+  letter-spacing: 1px;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #cfa74a;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.nav-logo img {
+  width: 136px;
+  filter: drop-shadow(0 0 5px gold);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links li a {
+  color: #dcdcdc;
+  text-decoration: none;
+  font-size: 16px;
+  transition: 0.3s;
+  position: relative;
+}
+
+.nav-links li a:hover {
+  color: #cfa74a;
+}
+
+/* Línea dorada al hacer hover */
+.nav-links li a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background-color: #cfa74a;
+  transition: width 0.3s;
+}
+
+.nav-links li a:hover::after {
+  width: 100%;
+}

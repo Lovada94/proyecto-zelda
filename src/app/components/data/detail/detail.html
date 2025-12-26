@@ -1,139 +1,50 @@
-@if (detailData(); as d) {
-
-  <div class="container py-4 text-light">
-
-    <!-- Breadcrumb / Back -->
-    <div class="d-flex align-items-center justify-content-between mb-3">
-      <a class="btn btn-outline-light btn-sm" [routerLink]="['/list', category]">
-        ← Volver
-      </a>
-
-      <span class="badge rounded-pill bg-secondary text-uppercase">
-        {{ category }}
-      </span>
+@if (detailData) {
+<div class="container">
+  <div class="row my-3 border rounded">
+    <div class="col-12 bg-light">
+      <h1 class="text-center text-info p-4 text-capitalize rounded">{{detailData.name}}</h1>
     </div>
-
-    <!-- Card principal -->
-    <div class="card bg-dark border-0 shadow-lg overflow-hidden detail-card">
-      <div class="row g-0">
-
-        <!-- Imagen -->
-        <div class="col-lg-5">
-          <div class="detail-image-wrap">
-            @if (d.image) {
-              <img [src]="d.image" [alt]="d.name" class="img-fluid w-100 detail-image">
-            } @else {
-              <div class="d-flex align-items-center justify-content-center h-100 py-5">
-                <span class="text-secondary">Sin imagen</span>
-              </div>
+    <div class="col-md-4 py-2">
+      <h3 class="text-info">Category</h3>
+      <p>{{detailData.category}}</p>
+      <h3 class="text-info">Cookin effect</h3>
+      <p>{{detailData.cooking_effect?detailData.cooking_effect:'No tiene'}}</p>
+      <h3 class="text-info">Hearts recovery</h3>
+      <p>
+        @if (detailData.hearts_recovered !== undefined) {
+          @if (detailData.hearts_recovered > 0) {
+            @for (icon of Array(Math.ceil(detailData.hearts_recovered)); track $index) {
+              <span class="text-danger"><fa-icon [icon]="faHeart"></fa-icon></span>
             }
-          </div>
-        </div>
+          } @else {
+            <span class="text-danger"><fa-icon [icon]="faHeart"></fa-icon></span>
+          }
+        }
+      </p>
+    </div>
+    <div class="col-md-4 text-center py-2">
+      <img [src]="detailData.image" [alt]="detailData.name">
+    </div>
+    <div class="col-md-4 py-2">
+      <h3 class="text-info">Common locations</h3>
+      <p>{{detailData.common_locations?detailData.common_locations:'No tiene'}}</p>
 
-        <!-- Contenido -->
-        <div class="col-lg-7">
-          <div class="card-body p-4 p-lg-5">
-
-            <div class="d-flex gap-2 flex-wrap mb-3">
-              @if (d.id) {
-                <span class="badge bg-info text-dark">ID: {{ d.id }}</span>
-              }
-              @if (d.common_locations?.length) {
-                <span class="badge bg-success">Ubicaciones: {{ d.common_locations.length }}</span>
-              }
-              @if (d.drops?.length) {
-                <span class="badge bg-warning text-dark">Drops: {{ d.drops.length }}</span>
-              }
-            </div>
-
-            <h1 class="display-6 fw-bold mb-2">
-              {{ d.name }}
-            </h1>
-
-            @if (d.description) {
-              <p class="text-secondary mb-4">
-                {{ d.description }}
-              </p>
-            }
-
-            <!-- Info grid -->
-            <div class="row g-3">
-
-              @if (d.category) {
-                <div class="col-md-6">
-                  <div class="p-3 rounded-4 bg-black bg-opacity-25 border border-secondary border-opacity-25">
-                    <div class="small text-secondary">Categoría</div>
-                    <div class="fw-semibold">{{ d.category }}</div>
-                  </div>
-                </div>
-              }
-
-              @if (d.attack) {
-                <div class="col-md-6">
-                  <div class="p-3 rounded-4 bg-black bg-opacity-25 border border-secondary border-opacity-25">
-                    <div class="small text-secondary">Ataque</div>
-                    <div class="fw-semibold">{{ d.attack }}</div>
-                  </div>
-                </div>
-              }
-
-              @if (d.defense) {
-                <div class="col-md-6">
-                  <div class="p-3 rounded-4 bg-black bg-opacity-25 border border-secondary border-opacity-25">
-                    <div class="small text-secondary">Defensa</div>
-                    <div class="fw-semibold">{{ d.defense }}</div>
-                  </div>
-                </div>
-              }
-
-              @if (d.hearts_recovered) {
-                <div class="col-md-6">
-                  <div class="p-3 rounded-4 bg-black bg-opacity-25 border border-secondary border-opacity-25">
-                    <div class="small text-secondary">Corazones recuperados</div>
-                    <div class="fw-semibold">{{ d.hearts_recovered }}</div>
-                  </div>
-                </div>
-              }
-            </div>
-
-            <!-- Listas -->
-            @if (d.common_locations?.length) {
-              <hr class="my-4 border-secondary border-opacity-25">
-
-              <h2 class="h5 mb-3">Ubicaciones comunes</h2>
-              <div class="d-flex flex-wrap gap-2">
-                @for (loc of d.common_locations; track loc) {
-                  <span class="badge bg-secondary bg-opacity-50 border border-secondary border-opacity-25">
-                    {{ loc }}
-                  </span>
-                }
-              </div>
-            }
-
-            @if (d.drops?.length) {
-              <hr class="my-4 border-secondary border-opacity-25">
-
-              <h2 class="h5 mb-3">Drops</h2>
-              <div class="row g-2">
-                @for (drop of d.drops; track drop) {
-                  <div class="col-12 col-md-6">
-                    <div class="p-2 rounded-3 bg-black bg-opacity-25 border border-secondary border-opacity-25">
-                      {{ drop }}
-                    </div>
-                  </div>
-                }
-              </div>
-            }
-
-          </div>
-        </div>
-
+      @if (detailData.properties) {
+        <h3 class="text-success">Attack <span class="badge bg-success">{{detailData.properties.attack}}</span>
+        <span class="text-primary ms-3">Defense </span><span class="badge bg-primary">{{detailData.properties.defense}}</span>
+        </h3>
+      }
+    </div>
+    <div class="col-12">
+      <div class="card-body bg-light-subtle">
+        <h3>Description</h3>
+        <p>{{detailData.description}}</p>
       </div>
     </div>
   </div>
-
+</div>
 } @else {
-  <div class="d-flex justify-content-center py-5">
+  <div class="d-flex justify-content-center">
     <div class="spinner-border text-light" role="status">
       <span class="visually-hidden">Loading...</span>
     </div>

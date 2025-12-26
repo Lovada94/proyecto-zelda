@@ -1,3 +1,15 @@
 img {
   border-radius: 50%;
 }
+
+.card {
+  transition: .5s ease-in-out;
+}
+
+.card:hover {
+  cursor: pointer;
+  transition: .5s ease-in-out;
+  border-color: var(--bs-info);
+  border: 2px solid var(--bs-info);
+  transform: scale(1.05);
+}

@@ -3,12 +3,12 @@
     <div class="row my-3">
       @for (item of dataZeldaList(); track item.id) {
         <div class="col-md-3 my-2">
-          <div class="card shadow">
+          <div class="card shadow" [routerLink]="'/detail/'+item.id">
             <img [src]="item.image" [alt]="item.name" class="card-img-top p-2">
             <div class="card-header bg-light-subtle">
-              <h2 class="card-title text-info">
+              <h3 class="card-title text-info text-capitalize text-center">
                 {{item.name}}
-              </h2>
+              </h3>
             </div>
           </div>
         </div>

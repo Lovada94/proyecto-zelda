@@ -1,7 +1,7 @@
 import {Component, inject, Input, OnChanges, OnInit, signal, SimpleChanges, WritableSignal} from '@angular/core';
-import {ZeldaService} from '../../../services/data-service';
 import {ZeldaData} from '../../../common/interface';
 import {RouterLink} from '@angular/router';
+import {DataService} from '../../../services/data-service';
 
 @Component({
   selector: 'app-list',
@@ -13,7 +13,7 @@ import {RouterLink} from '@angular/router';
 })
 export class List implements OnInit, OnChanges {
   @Input('category') category!: string;
-  private readonly dataService: ZeldaService = inject(ZeldaService);
+  private readonly dataService: DataService = inject(DataService);
   dataZeldaList: WritableSignal<ZeldaData[]> = signal<ZeldaData[]>([]);
 
   ngOnInit() {

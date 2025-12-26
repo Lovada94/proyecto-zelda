@@ -6,7 +6,7 @@ import {ApiResponseDataZelda, ApiResponseOneZelda} from '../common/interface';
 @Injectable({
   providedIn: 'root',
 })
-export class ZeldaService {
+export class DataService {
 
   private readonly http: HttpClient = inject(HttpClient);
   private readonly urlBase = 'https://botw-compendium.herokuapp.com/api/v3/compendium/';

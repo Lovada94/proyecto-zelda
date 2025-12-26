@@ -1,1 +1,52 @@
-<p>detail works!</p>
+@if (detailData) {
+<div class="container">
+  <div class="row my-3 border rounded">
+    <div class="col-12 bg-light">
+      <h1 class="text-center text-info p-4 text-capitalize rounded">{{detailData.name}}</h1>
+    </div>
+    <div class="col-md-4 py-2">
+      <h3 class="text-info">Category</h3>
+      <p>{{detailData.category}}</p>
+      <h3 class="text-info">Cookin effect</h3>
+      <p>{{detailData.cooking_effect?detailData.cooking_effect:'No tiene'}}</p>
+      <h3 class="text-info">Hearts recovery</h3>
+      <p>
+        @if (detailData.hearts_recovered !== undefined) {
+          @if (detailData.hearts_recovered > 0) {
+            @for (icon of Array(Math.ceil(detailData.hearts_recovered)); track $index) {
+              <span class="text-danger"><fa-icon [icon]="faHeart"></fa-icon></span>
+            }
+          } @else {
+            <span class="text-danger"><fa-icon [icon]="faHeart"></fa-icon></span>
+          }
+        }
+      </p>
+    </div>
+    <div class="col-md-4 text-center py-2">
+      <img [src]="detailData.image" [alt]="detailData.name">
+    </div>
+    <div class="col-md-4 py-2">
+      <h3 class="text-info">Common locations</h3>
+      <p>{{detailData.common_locations?detailData.common_locations:'No tiene'}}</p>
+
+      @if (detailData.properties) {
+        <h3 class="text-success">Attack <span class="badge bg-success">{{detailData.properties.attack}}</span>
+        <span class="text-primary ms-3">Defense </span><span class="badge bg-primary">{{detailData.properties.defense}}</span>
+        </h3>
+      }
+    </div>
+    <div class="col-12">
+      <div class="card-body bg-light-subtle">
+        <h3>Description</h3>
+        <p>{{detailData.description}}</p>
+      </div>
+    </div>
+  </div>
+</div>
+} @else {
+  <div class="d-flex justify-content-center">
+    <div class="spinner-border text-light" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+}
